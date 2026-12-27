@@ -6,6 +6,32 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-28
+
+No change to what the engine reports, to its configuration or to its command line. Its
+CI and its type definitions now name exact versions, so the result of a run no longer
+depends on the day it ran.
+
+### CI
+
+- **Bun is pinned to 1.4.5**, the release the engine is developed on and its types
+  describe. It was `latest`, under which 0.4.1 was released from a run on 1.5.0.
+- **`actions/checkout` and `oven-sh/setup-bun` are pinned to commits** (v7.0.1 and
+  v2.2.0), not to tags a release can move, and the checkout no longer leaves its token in
+  the clone. Nothing in the workflow pushes, and a pull request from a fork runs it too.
+
+### Dependencies
+
+- **`@types/bun` `latest` → `1.4.5`**, the Bun release the engine is developed on.
+  Declared `latest`, the types followed whatever release was newest on the day a lock was
+  resolved: the 0.4.1 lock carries 1.5.0, while the engine is developed and tested on
+  1.4.5, so the typecheck could accept an API that runtime lacks. The types now move with
+  the runtime, and `bun.lock` changes only in them (`@types/bun` and `bun-types`).
+- **`@modelcontextprotocol/sdk` ^1.32.2 → ^1.32.3.** No advisory lies between the two.
+  1.32.3 shortens protocol validation errors, so an MCP client that sends an invalid
+  request gets a shorter message, and it changes the HTTP event store and the Express
+  body parsers, which the engine does not load.
+
 ## [0.4.1] - 2026-12-27
 
 No change to what the engine reports, to its configuration or to its command line. This

@@ -1,6 +1,6 @@
 {
   "name": "@claudeguard/integrity",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -17,11 +17,11 @@
     "bench:closure-laws": "bun run scripts/closure-laws-exhaustive.ts"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "typescript": "^6.0.3"
   },
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "1.4.5"
   },
   "files": [
     "src",
