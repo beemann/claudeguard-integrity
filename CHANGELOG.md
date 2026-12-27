@@ -6,7 +6,38 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
-No change to what the engine reports; documentation and the engine's own self-check.
+## [0.4.1] - 2026-12-27
+
+No change to what the engine reports, to its configuration or to its command line. This
+release publishes what the canonical source has carried since 0.4.0 (the engine's own
+self-check in allowlist mode, the documentation that describes it, two raised dependency
+floors) with a lockfile that has no known advisory.
+
+### Security
+
+- **The repository's `bun.lock` is regenerated.** The 0.4.0 lock resolved to versions with
+  49 published advisories (2 critical, 14 high, 28 moderate, 5 low; `bun audit` on
+  2026-12-27), every one entering through `@modelcontextprotocol/sdk`. Against the static
+  import closure of the three SDK modules the engine loads, 35 sit in code outside it: the
+  HTTP transports with their server stack and bearer authentication, the OAuth client, and
+  the process spawning of the stdio client. 2 are in SDK code inside it that their own
+  advisories exclude here: one spares stdio-only servers, and the other needs a `taskStore`,
+  which the engine never passes. 12 are in validation libraries inside it (`fast-uri` under
+  `ajv`, 11; `zod`, 1). Whether those 12 were reachable from the engine's inputs was not
+  judged one by one; the upgrade removes the question. The 0.4.1 lock reports none, and
+  every version in it was at least seven days old when it was resolved.
+
+### Dependencies
+
+- **`@modelcontextprotocol/sdk` ^1.29.0 → ^1.32.2.** The declared floor no longer admits
+  an SDK version with a published advisory. All six are fixed by 1.32.0, and none touches
+  how the engine uses the SDK: four are in code it does not load (the HTTP transports,
+  bearer authentication, the OAuth client), one spares stdio-only servers, and one needs a
+  `taskStore`, which the engine never passes. This changes nothing the engine does; it
+  changes what an install may resolve.
+- **`typescript` ^5.7.0 → ^6.0.3.** The engine reads source through the TypeScript
+  compiler API, which 6.0 keeps. The engine's tests and its own self-check pass on 6.0.3
+  with no change to any finding.
 
 ### Changed
 
@@ -16,6 +47,8 @@ No change to what the engine reports; documentation and the engine's own self-ch
   it. `integrity.config.self.ts` now names everything the engine reaches (measured by
   running the closure against `PURE_SURFACE` and reading what it refused), and refuses
   the rest.
+- `src/checks/source-encoding.ts` is formatted by Prettier 3.9, which drops the space
+  before the empty update clause of one `for` loop. No change in behaviour.
 
 ### Documentation
 
@@ -25,6 +58,8 @@ No change to what the engine reports; documentation and the engine's own self-ch
 - CONTRIBUTING: the first two rules as the README now states them; `lift-readiness`
   described as what it checks — it had claimed a check on host rule names that only a
   host's private test performs.
+- Source comments in `src/checks/file-invariants.ts` and `src/tokens.ts` state the first
+  rule in the same terms. Comments only; no code changed.
 
 ## [0.4.0] - 2026-10-31
 

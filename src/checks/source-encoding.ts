@@ -314,7 +314,7 @@ function scanText(
   // Iterate by CODE POINT, not UTF-16 code unit: the Tags block and the
   // variation-selector supplement live above the BMP (each code point is a surrogate
   // pair), so a code-unit scan would only ever see surrogate halves, never U+E00xx.
-  for (let index = 0; index < text.length; ) {
+  for (let index = 0; index < text.length;) {
     const code = text.codePointAt(index)!;
     if (code === 0x0a) {
       line += 1;
