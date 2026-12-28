@@ -346,6 +346,11 @@ Dead and orphaned export detection, contract drift, circular dependencies. Each 
 useful; each is a different tool. Bolting them on here would trade design rule 1 for
 coverage, and that trade is how gates end up disabled.
 
+## Security
+
+Report a vulnerability privately, as [SECURITY.md](SECURITY.md) describes, not in a
+public issue. It also says what counts as one.
+
 ## Licence
 
 [MIT](LICENSE).

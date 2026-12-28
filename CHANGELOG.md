@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `SECURITY.md`: how to report a vulnerability (GitHub's private vulnerability
+  reporting), which versions get fixes, and what counts as a vulnerability against the
+  README's threat model. The README links it. Nothing the engine reports changes.
+
 ## [0.4.2] - 2026-12-28
 
 No change to what the engine reports, to its configuration or to its command line. Its
